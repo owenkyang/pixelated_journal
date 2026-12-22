@@ -1,0 +1,708 @@
+/* ==========================================================================
+   Pokémon Gen 4 DS (Platinum / HeartGold / SoulSilver) — Modal & Station UI
+   ========================================================================== */
+
+:root {
+  --st-ink: #1a2436;
+  --st-ink-soft: #3c4d68;
+  --st-ink-muted: #647692;
+  --st-border-outer: #1b2434;
+  --st-border-navy: #233044;
+  --st-border-mid: #536b8c;
+  --st-rim-hi: #e7f0f8;
+  --st-rim-lo: #8fa6c2;
+  --st-pearl-top: #f8fbff;
+  --st-pearl-bot: #edf2f9;
+  --st-surface-deep: #e2eaf4;
+  --st-panel: #ffffff;
+  --st-header-hi: #3a547b;
+  --st-header-mid: #31486b;
+  --st-header-lo: #243652;
+  --st-cyan: #38b2c4;
+  --st-cyan-hi: #66d4e4;
+  --st-teal: #2e8f85;
+  --st-teal-hi: #42ad9f;
+  --st-teal-dark: #1f6760;
+  --st-indigo: #395b91;
+  --st-indigo-dark: #253d66;
+  --st-gold: #e6b84c;
+  --st-gold-dark: #b6841f;
+  --st-accent: #d95d62;
+  --st-accent-dark: #a33840;
+  --st-danger: #cf4858;
+  --st-danger-hi: #e26473;
+  --st-danger-dark: #972837;
+
+  --st-font-pixel: 'Press Start 2P', 'Courier New', monospace;
+  --st-font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Backdrop overlay for DS modals */
+.gba-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: radial-gradient(circle at 50% 35%, rgba(26, 38, 60, 0.56) 0%, rgba(12, 18, 30, 0.72) 100%);
+  backdrop-filter: blur(4px);
+  animation: dsFadeIn 150ms ease-out;
+}
+
+@keyframes dsFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes dsPopIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Pokémon Gen 4 DS (HGSS / Platinum) Pearl & Cool Slate-Indigo Metallic Frame */
+.gba-modal {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-height: min(88vh, 790px);
+  background: linear-gradient(180deg, var(--st-pearl-top) 0%, var(--st-pearl-bot) 100%);
+  color: var(--st-ink);
+  font-family: var(--st-font-body);
+  border: 2.5px solid var(--st-border-outer);
+  border-radius: 10px;
+  box-shadow:
+    0 0 0 2px var(--st-rim-hi),
+    0 0 0 4.5px var(--st-border-navy),
+    0 12px 28px rgba(10, 16, 28, 0.42),
+    0 24px 52px rgba(8, 13, 24, 0.48);
+  overflow: hidden;
+  animation: dsPopIn 180ms cubic-bezier(0.2, 0.85, 0.32, 1);
+}
+
+.gba-modal--sm { max-width: 520px; }
+.gba-modal--md { max-width: 730px; }
+.gba-modal--lg { max-width: 950px; }
+.gba-modal--xl { max-width: 1090px; }
+
+/* Beveled inner metallic rim (sky-silver top highlight, soft blue-slate bottom) */
+.gba-modal::after {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  box-shadow:
+    inset 0 2px 0 var(--st-rim-hi),
+    inset 2px 0 0 rgba(231, 240, 248, 0.7),
+    inset -2px 0 0 rgba(143, 166, 194, 0.55),
+    inset 0 -2px 0 var(--st-rim-lo);
+  z-index: 4;
+}
+
+/* Platinum / HGSS DS Header Bar with subtle horizontal scan sheen + cyan-gold accent rule */
+.gba-modal__header {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px 13px;
+  background:
+    repeating-linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.055) 0px,
+      rgba(255, 255, 255, 0.055) 2px,
+      transparent 2px,
+      transparent 5px
+    ),
+    linear-gradient(180deg, var(--st-header-hi) 0%, var(--st-header-mid) 52%, var(--st-header-lo) 100%);
+  color: #f8fbff;
+  border-bottom: 2px solid var(--st-border-outer);
+  box-shadow:
+    inset 0 1px 0 rgba(231, 240, 248, 0.35),
+    inset 0 -3px 0 rgba(56, 178, 196, 0.55);
+}
+
+/* Subtle metallic Platinum-style dual accent underline (teal-cyan -> soft gold) */
+.gba-modal__header::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--st-cyan-hi) 0%, var(--st-cyan) 48%, var(--st-gold) 100%);
+  opacity: 0.92;
+  pointer-events: none;
+}
+
+.gba-modal__title-group {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.gba-modal__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  background: linear-gradient(180deg, rgba(231, 240, 248, 0.24) 0%, rgba(143, 166, 194, 0.14) 100%);
+  border: 1.5px solid rgba(231, 240, 248, 0.52);
+  border-radius: 7px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 2px 4px rgba(10, 16, 28, 0.35);
+  font-size: 16px;
+  line-height: 1;
+}
+
+.gba-modal__titles {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.gba-modal__title {
+  margin: 0;
+  font-family: var(--st-font-pixel);
+  font-size: 11.5px;
+  line-height: 1.38;
+  letter-spacing: 0.03em;
+  color: #ffffff;
+  text-shadow: 0 2px 0 rgba(14, 21, 34, 0.75);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gba-modal__subtitle {
+  margin: 0;
+  font-size: 12px;
+  color: #cfe0f4;
+  line-height: 1.25;
+}
+
+.gba-modal__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.gba-modal__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: 2px solid var(--st-border-outer);
+  border-radius: 6px;
+  background: linear-gradient(180deg, #ea7178 0%, var(--st-accent) 55%, #bf464c 100%);
+  color: #fff;
+  font-family: var(--st-font-pixel);
+  font-size: 10px;
+  cursor: pointer;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.45),
+    0 2px 0 var(--st-accent-dark),
+    0 3px 6px rgba(12, 18, 30, 0.35);
+  transition: transform 80ms ease, box-shadow 80ms ease, filter 120ms ease;
+}
+
+.gba-modal__close:hover {
+  filter: brightness(1.08);
+}
+
+.gba-modal__close:active {
+  transform: translateY(1.5px);
+  box-shadow:
+    inset 0 2px 3px rgba(60, 12, 18, 0.35),
+    0 0 0 var(--st-accent-dark);
+}
+
+/* Body scroll area */
+.gba-modal__body {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 16px 18px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--st-rim-lo) var(--st-surface-deep);
+}
+
+.gba-modal__body::-webkit-scrollbar {
+  width: 10px;
+}
+.gba-modal__body::-webkit-scrollbar-track {
+  background: var(--st-surface-deep);
+  border-left: 1px solid #c7d5e6;
+}
+.gba-modal__body::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #98b0cc 0%, #758fae 100%);
+  border: 2px solid var(--st-surface-deep);
+  border-radius: 6px;
+}
+.gba-modal__body::-webkit-scrollbar-thumb:hover {
+  background: var(--st-indigo);
+}
+
+.gba-modal__footer {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 18px;
+  background: linear-gradient(180deg, #e7eff8 0%, #dce6f3 100%);
+  border-top: 2px solid #b6c7dc;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+/* ==========================================================================
+   PixelButton — Gen 4 DS Tactile Beveled Buttons
+   ========================================================================== */
+.pixel-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 2px solid var(--st-border-outer);
+  border-radius: 6px;
+  font-family: var(--st-font-pixel);
+  font-size: 9.5px;
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  user-select: none;
+  text-decoration: none;
+  transition:
+    transform 75ms ease,
+    box-shadow 75ms ease,
+    background 130ms ease,
+    filter 130ms ease,
+    border-color 130ms ease;
+}
+
+.pixel-btn--sm {
+  padding: 6px 10px;
+  font-size: 8.5px;
+  border-radius: 5px;
+}
+
+.pixel-btn--md {
+  padding: 9px 14px;
+  font-size: 9.5px;
+}
+
+.pixel-btn--lg {
+  padding: 11px 18px;
+  font-size: 10.5px;
+}
+
+/* Primary: DS Platinum Teal-Indigo Metallic Bevel */
+.pixel-btn--primary {
+  background: linear-gradient(180deg, var(--st-teal-hi) 0%, var(--st-teal) 54%, #257a72 100%);
+  color: #ffffff;
+  text-shadow: 0 1px 0 rgba(16, 48, 45, 0.65);
+  box-shadow:
+    inset 0 2px 0 rgba(226, 252, 248, 0.42),
+    inset 0 -2px 0 rgba(20, 62, 58, 0.35),
+    0 2.5px 0 var(--st-teal-dark),
+    0 4px 8px rgba(17, 26, 40, 0.22);
+}
+.pixel-btn--primary:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+.pixel-btn--primary:active:not(:disabled),
+.pixel-btn--primary.pixel-btn--active {
+  transform: translateY(2px);
+  background: linear-gradient(180deg, #247870 0%, #2d8d83 100%);
+  box-shadow:
+    inset 0 2px 4px rgba(12, 42, 39, 0.45),
+    0 0.5px 0 var(--st-teal-dark);
+}
+
+/* Secondary: DS Pearl Silver Bevel */
+.pixel-btn--secondary {
+  background: linear-gradient(180deg, #ffffff 0%, #f1f6fc 58%, #dfe9f5 100%);
+  color: var(--st-ink);
+  border-color: var(--st-border-navy);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.92),
+    inset 0 -2px 0 rgba(143, 166, 194, 0.4),
+    0 2.5px 0 #7b93b0,
+    0 4px 8px rgba(20, 31, 48, 0.12);
+}
+.pixel-btn--secondary:hover:not(:disabled) {
+  background: linear-gradient(180deg, #ffffff 0%, #eaf3fd 58%, #d4e4f6 100%);
+  border-color: var(--st-indigo);
+}
+.pixel-btn--secondary:active:not(:disabled),
+.pixel-btn--secondary.pixel-btn--active {
+  transform: translateY(2px);
+  background: linear-gradient(180deg, #d7e4f4 0%, #e8f1fa 100%);
+  box-shadow:
+    inset 0 2px 4px rgba(35, 48, 68, 0.24),
+    0 0.5px 0 #7b93b0;
+}
+
+/* Danger: DS Crimson Metallic Bevel */
+.pixel-btn--danger {
+  background: linear-gradient(180deg, var(--st-danger-hi) 0%, var(--st-danger) 55%, #b53646 100%);
+  color: #ffffff;
+  text-shadow: 0 1px 0 rgba(74, 14, 22, 0.65);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 224, 228, 0.42),
+    inset 0 -2px 0 rgba(95, 20, 30, 0.35),
+    0 2.5px 0 var(--st-danger-dark),
+    0 4px 8px rgba(20, 26, 40, 0.22);
+}
+.pixel-btn--danger:hover:not(:disabled) {
+  filter: brightness(1.07);
+}
+.pixel-btn--danger:active:not(:disabled) {
+  transform: translateY(2px);
+  background: linear-gradient(180deg, #b33444 0%, #c94454 100%);
+  box-shadow:
+    inset 0 2px 4px rgba(72, 12, 20, 0.45),
+    0 0.5px 0 var(--st-danger-dark);
+}
+
+/* Ghost: Clean DS Slate Hover */
+.pixel-btn--ghost {
+  background: transparent;
+  color: var(--st-ink-soft);
+  border-color: transparent;
+  box-shadow: none;
+}
+.pixel-btn--ghost:hover:not(:disabled) {
+  background: rgba(57, 91, 145, 0.1);
+  border-color: rgba(83, 107, 140, 0.35);
+  color: var(--st-ink);
+}
+.pixel-btn--ghost:active:not(:disabled) {
+  transform: translateY(1px);
+  background: rgba(57, 91, 145, 0.16);
+}
+
+.pixel-btn:disabled {
+  opacity: 0.54;
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+   Scoped Modal Cards, Form Inputs, Badges, Tabs (Gen 4 DS Pearl & Slate)
+   ========================================================================== */
+.gba-modal .gba-card {
+  background: linear-gradient(180deg, #ffffff 0%, #f6f9fe 100%);
+  border: 2px solid #9eb3cc;
+  border-radius: 8px;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.9),
+    0 2px 0 rgba(35, 48, 68, 0.16),
+    0 4px 10px rgba(24, 38, 60, 0.07);
+  padding: 13px;
+}
+
+.gba-modal .gba-card--inset {
+  background: linear-gradient(180deg, #e7eff8 0%, #eef4fb 100%);
+  border: 2px solid #b8c9de;
+  box-shadow: inset 0 2px 5px rgba(27, 36, 52, 0.08);
+}
+
+.gba-section-label {
+  display: block;
+  margin: 0 0 6px;
+  font-family: var(--st-font-pixel);
+  font-size: 8.5px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--st-header-mid);
+}
+
+.gba-input,
+.gba-select,
+.gba-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 11px;
+  background: #ffffff;
+  color: var(--st-ink);
+  border: 2px solid #9db3cd;
+  border-radius: 6px;
+  font-family: var(--st-font-body);
+  font-size: 13.5px;
+  line-height: 1.45;
+  box-shadow: inset 0 1px 2px rgba(27, 36, 52, 0.06);
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.gba-input:focus,
+.gba-select:focus,
+.gba-textarea:focus {
+  outline: none;
+  border-color: var(--st-cyan);
+  box-shadow: 0 0 0 3px rgba(56, 178, 196, 0.22);
+}
+
+.gba-textarea {
+  resize: vertical;
+  min-height: 96px;
+}
+
+.gba-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding-bottom: 11px;
+  border-bottom: 2px solid #cbd9ea;
+}
+
+.gba-modal .gba-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1.5px solid #49607f;
+  font-family: var(--st-font-pixel);
+  font-size: 8px;
+  line-height: 1.25;
+  background: #e6eff9;
+  color: var(--st-ink);
+  white-space: nowrap;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.gba-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1.5px solid #a8bdd6;
+  background: linear-gradient(180deg, #ffffff 0%, #eef4fb 100%);
+  color: var(--st-ink);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 1px 0 rgba(35, 48, 68, 0.12);
+  transition: all 100ms ease;
+}
+
+.gba-chip:hover {
+  border-color: var(--st-indigo);
+  background: linear-gradient(180deg, #ffffff 0%, #e1eefb 100%);
+}
+
+.gba-chip--active {
+  background: linear-gradient(180deg, var(--st-header-hi) 0%, var(--st-header-lo) 100%);
+  color: #f8fbff;
+  border-color: var(--st-border-outer);
+  box-shadow:
+    inset 0 1px 0 rgba(231, 240, 248, 0.35),
+    0 2px 0 rgba(27, 36, 52, 0.32);
+}
+
+/* Gen 4 DS HP / XP Gauge */
+.gba-progress {
+  position: relative;
+  height: 16px;
+  background: #1c2638;
+  border: 2px solid var(--st-border-outer);
+  border-radius: 999px;
+  overflow: hidden;
+  padding: 2px;
+  box-sizing: border-box;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.5), 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.gba-progress__fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #7be6c4 0%, #37b89c 55%, #24927c 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  transition: width 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Platinum / HGSS Dialogue Box inside modals */
+.gba-modal .gba-dialogue {
+  position: relative;
+  background: linear-gradient(180deg, #ffffff 0%, #f3f7fd 100%);
+  border: 2.5px solid var(--st-border-navy);
+  border-radius: 8px;
+  padding: 13px 15px;
+  box-shadow:
+    inset 0 0 0 2px #dce7f4,
+    inset 0 2px 0 #ffffff,
+    0 3px 0 rgba(27, 36, 52, 0.2),
+    0 6px 14px rgba(20, 32, 52, 0.1);
+}
+
+/* Refined Corkboard with HGSS Walnut-Slate Frame for MoodBoardStation */
+.gba-corkboard {
+  position: relative;
+  padding: 18px;
+  border-radius: 9px;
+  border: 5px solid #593d2b;
+  box-shadow:
+    0 0 0 2px #233044,
+    inset 0 0 0 2px #3e281a,
+    inset 0 8px 20px rgba(42, 24, 12, 0.34),
+    0 6px 16px rgba(19, 28, 44, 0.22);
+  background-color: #c59563;
+  background-image:
+    radial-gradient(rgba(96, 56, 24, 0.24) 1.2px, transparent 1.2px),
+    radial-gradient(rgba(248, 222, 182, 0.28) 1px, transparent 1px),
+    linear-gradient(135deg, rgba(154, 102, 54, 0.2) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(114, 72, 34, 0.14) 25%, transparent 25%);
+  background-size: 14px 14px, 19px 19px, 28px 28px, 28px 28px;
+  background-position: 0 0, 7px 9px, 0 0, 14px 14px;
+}
+
+.gba-pin-grid {
+  column-count: 3;
+  column-gap: 16px;
+}
+
+@media (max-width: 840px) {
+  .gba-pin-grid {
+    column-count: 2;
+  }
+}
+
+@media (max-width: 540px) {
+  .gba-pin-grid {
+    column-count: 1;
+  }
+}
+
+.gba-pin-card {
+  position: relative;
+  break-inside: avoid;
+  margin-bottom: 16px;
+  padding: 14px 12px 12px;
+  background: #fcfdff;
+  border: 2px solid #233044;
+  border-radius: 6px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    3px 5px 10px rgba(32, 20, 10, 0.3);
+  transition: transform 140ms ease, box-shadow 140ms ease;
+}
+
+.gba-pin-card:hover {
+  transform: translateY(-2px) rotate(0deg) !important;
+  box-shadow: 4px 8px 14px rgba(32, 20, 10, 0.34);
+}
+
+.gba-pushpin {
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--st-border-outer);
+  box-shadow:
+    inset -2px -2px 0 rgba(0, 0, 0, 0.25),
+    inset 2px 2px 0 rgba(255, 255, 255, 0.5),
+    0 2px 3px rgba(0, 0, 0, 0.38);
+}
+
+/* Markdown preview prose */
+.gba-prose {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--st-ink);
+}
+.gba-prose h1,
+.gba-prose h2,
+.gba-prose h3 {
+  font-family: var(--st-font-pixel);
+  color: var(--st-header-mid);
+  margin: 14px 0 8px;
+  line-height: 1.45;
+}
+.gba-prose h1 { font-size: 13px; }
+.gba-prose h2 { font-size: 11px; }
+.gba-prose h3 { font-size: 10px; }
+.gba-prose p { margin: 0 0 10px; }
+.gba-prose ul,
+.gba-prose ol { margin: 0 0 10px; padding-left: 20px; }
+.gba-prose li { margin-bottom: 4px; }
+.gba-prose blockquote {
+  margin: 8px 0 10px;
+  padding: 8px 12px;
+  background: var(--st-surface-deep);
+  border-left: 4px solid var(--st-cyan);
+  border-radius: 0 5px 5px 0;
+  font-style: italic;
+}
+.gba-prose code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: #e1eaf6;
+  color: #1f3557;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12.5px;
+}
+
+/* Window Station Sky Preview Animations */
+@keyframes gbaRainFall {
+  0% { transform: translateY(-16px); opacity: 0; }
+  20% { opacity: 0.9; }
+  100% { transform: translateY(150px); opacity: 0.2; }
+}
+
+@keyframes gbaStarTwinkle {
+  0%, 100% { opacity: 0.72; }
+  50% { opacity: 0.96; }
+}
+
+/* Utility layout grids */
+.gba-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.gba-grid-sidebar {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 14px;
+}
+
+@media (max-width: 760px) {
+  .gba-grid-2,
+  .gba-grid-sidebar {
+    grid-template-columns: 1fr;
+  }
+  .gba-modal__body {
+    padding: 12px;
+  }
+}

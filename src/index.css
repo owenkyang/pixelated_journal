@@ -1,0 +1,169 @@
+:root {
+  /* Cozy Pokémon Gen 3 GBA Palette */
+  --gba-bg: #1d2630;
+  --gba-bg-deep: #141b23;
+  --gba-cream: #f8f3e3;
+  --gba-parchment: #efe6cd;
+  --gba-panel: #fdfaf0;
+  --gba-ink: #2c2a35;
+  --gba-muted: #676374;
+  --gba-border: #323c4a;
+  --gba-border-light: #8da1b9;
+  --gba-teal: #4e8d7c;
+  --gba-teal-dark: #35675a;
+  --gba-coral: #e06a4e;
+  --gba-coral-dark: #b94f37;
+  --gba-gold: #e6b655;
+  --gba-sage: #8bb89b;
+  --gba-sky: #6fa3c7;
+  --gba-berry: #b85d7b;
+  --gba-danger: #c94a4a;
+
+  --font-pixel: 'Press Start 2P', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-retro: 'VT323', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--gba-bg);
+  color: var(--gba-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-pixel {
+  font-family: var(--font-pixel);
+  letter-spacing: 0.02em;
+}
+
+.font-retro {
+  font-family: var(--font-retro);
+  letter-spacing: 0.02em;
+}
+
+.font-sans {
+  font-family: var(--font-sans);
+}
+
+.pixelated,
+canvas.pixelated {
+  image-rendering: -moz-crisp-edges;
+  image-rendering: -webkit-crisp-edges;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Classic GBA double-bordered window */
+.gba-window {
+  background: var(--gba-cream);
+  color: var(--gba-ink);
+  border: 3px solid var(--gba-border);
+  box-shadow:
+    inset 0 0 0 3px var(--gba-panel),
+    inset 0 0 0 5px var(--gba-border-light),
+    6px 6px 0 rgba(16, 22, 30, 0.45);
+  border-radius: 6px;
+}
+
+.gba-card {
+  background: var(--gba-panel);
+  border: 2px solid var(--gba-border);
+  box-shadow: 3px 3px 0 rgba(44, 42, 53, 0.22);
+  border-radius: 4px;
+}
+
+.gba-dialogue {
+  background: var(--gba-panel);
+  color: var(--gba-ink);
+  border: 3px solid var(--gba-border);
+  box-shadow:
+    inset 0 0 0 2px #ffffff,
+    inset 0 0 0 4px #6b88a8,
+    4px 4px 0 rgba(16, 22, 30, 0.38);
+  border-radius: 6px;
+}
+
+.gba-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  line-height: 1.4;
+  border: 2px solid var(--gba-border);
+  background: var(--gba-parchment);
+  color: var(--gba-ink);
+  border-radius: 3px;
+}
+
+.cork-surface {
+  background-color: #c89660;
+  background-image:
+    radial-gradient(rgba(122, 74, 34, 0.22) 1px, transparent 1px),
+    radial-gradient(rgba(245, 214, 168, 0.24) 1px, transparent 1px);
+  background-size: 12px 12px;
+  background-position: 0 0, 6px 6px;
+}
+
+/* Custom cozy retro scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--gba-border-light) var(--gba-parchment);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--gba-parchment);
+  border-left: 1px solid rgba(50, 60, 74, 0.2);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gba-border-light);
+  border: 2px solid var(--gba-parchment);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gba-teal);
+}
+
+button {
+  font-family: inherit;
+}
+
+input,
+textarea,
+select {
+  font-family: var(--font-sans);
+}
+
+@keyframes gba-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+.animate-gba-bob {
+  animation: gba-bob 1.2s steps(2, end) infinite;
+}

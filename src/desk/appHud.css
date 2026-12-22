@@ -1,0 +1,325 @@
+/* ==========================================================================
+   Pixel Room Sanctuary — Pokémon Gen 4 DS (Platinum / HGSS) Top HUD & Shell
+   ========================================================================== */
+
+.sanctuary-app {
+  width: 100vw;
+  height: 100vh;
+  max-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(ellipse at 50% 42%, #243652 0%, #162033 58%, #0e1522 100%);
+  overflow: hidden;
+}
+
+/* Platinum / HGSS Metallic Slate-Indigo Top Bar */
+.sanctuary-hud {
+  position: relative;
+  z-index: 30;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  padding: 6px 12px;
+  background:
+    repeating-linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.04) 0px,
+      rgba(255, 255, 255, 0.04) 2px,
+      transparent 2px,
+      transparent 4px
+    ),
+    linear-gradient(180deg, #354e73 0%, #243754 52%, #1d2d46 100%);
+  border-bottom: 3px solid #162030;
+  box-shadow:
+    inset 0 1px 0 rgba(231, 240, 248, 0.32),
+    inset 0 -2px 0 #5bc4d8,
+    0 5px 18px rgba(8, 13, 24, 0.48);
+  color: #f8fbff;
+}
+
+.sanctuary-hud__left,
+.sanctuary-hud__center,
+.sanctuary-hud__right {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+/* Pearl-beveled Trainer Identity Plate */
+.hud-identity {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px;
+  background: linear-gradient(180deg, #ffffff 0%, #eaf1f9 100%);
+  color: #1f2b3d;
+  border: 2px solid #1b2434;
+  border-radius: 6px;
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    inset 0 -2px 0 #b8c9dc,
+    0 2px 6px rgba(10, 16, 28, 0.38);
+}
+
+.hud-identity__star {
+  color: #e2a93b;
+  text-shadow: 0 1px 0 rgba(35, 48, 68, 0.35);
+}
+
+.hud-identity__name {
+  font-family: var(--font-pixel);
+  font-size: 9.5px;
+  letter-spacing: 0.02em;
+  color: #1e2c42;
+}
+
+.hud-mood-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  background: linear-gradient(180deg, #e7f6fa 0%, #d0ecf5 100%);
+  border: 1.5px solid #48839c;
+  border-radius: 999px;
+  font-family: var(--font-pixel);
+  font-size: 7.5px;
+  color: #1f485c;
+  text-transform: capitalize;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+/* DS Pokégear-style Quests Counter Pill */
+.hud-counter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 11px;
+  background: linear-gradient(180deg, #1b283d 0%, #131d2d 100%);
+  border: 2px solid #6e8bad;
+  border-radius: 6px;
+  color: #f0f6fc;
+  font-family: var(--font-pixel);
+  font-size: 8.5px;
+  cursor: pointer;
+  box-shadow:
+    inset 0 1px 0 rgba(210, 232, 252, 0.2),
+    0 2px 6px rgba(8, 13, 24, 0.42);
+  transition: border-color 120ms ease, background 120ms ease, transform 80ms ease;
+}
+
+.hud-counter-pill:hover {
+  border-color: #63d1e6;
+  background: linear-gradient(180deg, #243652 0%, #19273d 100%);
+}
+
+.hud-counter-pill:active {
+  transform: translateY(1px);
+}
+
+.hud-counter-count {
+  color: #f3c969;
+}
+
+/* DS Station Quick-Jump Dock */
+.hud-station-strip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 4px;
+  background: linear-gradient(180deg, rgba(16, 24, 38, 0.72) 0%, rgba(22, 33, 52, 0.85) 100%);
+  border: 2px solid #597291;
+  border-radius: 7px;
+  box-shadow:
+    inset 0 1px 3px rgba(6, 10, 18, 0.55),
+    0 1px 0 rgba(225, 238, 252, 0.16);
+}
+
+.hud-station-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 8px;
+  border: 1.5px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  color: #d6e4f5;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 110ms ease, border-color 110ms ease, color 110ms ease, transform 70ms ease;
+}
+
+.hud-station-btn:hover {
+  background: rgba(132, 188, 224, 0.16);
+  border-color: rgba(154, 212, 240, 0.45);
+  color: #ffffff;
+}
+
+.hud-station-btn--active {
+  background: linear-gradient(180deg, #4db8c9 0%, #2f8fa1 100%);
+  border-color: #162233;
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 1px 3px rgba(10, 16, 28, 0.4);
+}
+
+.hud-station-btn__label {
+  font-family: var(--font-pixel);
+  font-size: 7.5px;
+}
+
+/* DS Beveled Tactile HUD Buttons */
+.hud-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border: 2px solid #1b2434;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #ffffff 0%, #e7eff8 100%);
+  color: #1f2c40;
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  cursor: pointer;
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    inset 0 -2px 0 #a9bdd4,
+    0 2px 5px rgba(10, 15, 26, 0.36);
+  transition: transform 70ms ease, filter 110ms ease, box-shadow 90ms ease;
+}
+
+.hud-btn:hover {
+  filter: brightness(1.04);
+}
+
+.hud-btn:active {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 1px 2px rgba(24, 34, 52, 0.22),
+    0 1px 2px rgba(10, 15, 26, 0.32);
+}
+
+.hud-btn--accent {
+  background: linear-gradient(180deg, #4cc0b8 0%, #2f948f 100%);
+  color: #ffffff;
+  text-shadow: 0 1px 0 rgba(16, 42, 46, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(218, 252, 248, 0.48),
+    inset 0 -2px 0 #1f6b67,
+    0 2px 6px rgba(10, 16, 28, 0.38);
+}
+
+.hud-btn--gold {
+  background: linear-gradient(180deg, #f6d170 0%, #dfa639 100%);
+  color: #1f2735;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 249, 224, 0.72),
+    inset 0 -2px 0 #b07c1d,
+    0 2px 6px rgba(10, 16, 28, 0.38);
+}
+
+.hud-btn--coral {
+  background: linear-gradient(180deg, #eb7863 0%, #c95040 100%);
+  color: #ffffff;
+  text-shadow: 0 1px 0 rgba(62, 16, 12, 0.5);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 214, 206, 0.45),
+    inset 0 -2px 0 #943226,
+    0 2px 6px rgba(10, 16, 28, 0.38);
+}
+
+.hud-btn--dark {
+  background: linear-gradient(180deg, #324869 0%, #23344f 100%);
+  color: #eef5fc;
+  border-color: #6580a1;
+  box-shadow:
+    inset 0 1px 0 rgba(220, 236, 252, 0.25),
+    inset 0 -2px 0 #162235,
+    0 2px 5px rgba(10, 16, 28, 0.38);
+}
+
+.hud-ws-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.hud-ws-dot--connected { background: #5ee3a6; box-shadow: 0 0 7px #5ee3a6; }
+.hud-ws-dot--connecting { background: #f2c357; box-shadow: 0 0 5px #f2c357; }
+.hud-ws-dot--disconnected { background: #e8685c; }
+
+/* Room Stage Framing — full remaining viewport height & width with zero scrollbars */
+.sanctuary-stage {
+  position: relative;
+  flex: 1 1 0;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 8px 6px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(91, 196, 216, 0.08) 0%, transparent 62%),
+    radial-gradient(ellipse at 50% 100%, rgba(12, 18, 30, 0.55) 0%, transparent 68%);
+}
+
+.sanctuary-stage canvas {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Platinum / HGSS Pearl-and-Slate Toast Banner */
+.sanctuary-toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 80;
+  padding: 10px 18px;
+  background: linear-gradient(180deg, #ffffff 0%, #edf3fa 100%);
+  color: #1e2b40;
+  border: 3px solid #223045;
+  border-radius: 9px;
+  box-shadow:
+    inset 0 0 0 2px #ffffff,
+    inset 0 0 0 4px #8ea6c2,
+    0 10px 26px rgba(9, 14, 26, 0.52);
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.sanctuary-loading {
+  width: 100%;
+  height: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: radial-gradient(circle at 50% 35%, #243652 0%, #121a2a 75%);
+  color: #eef5fc;
+  font-family: var(--font-pixel);
+  font-size: 11px;
+  padding: 24px;
+  text-align: center;
+}
+
+@media (max-width: 1140px) {
+  .hud-station-btn__label {
+    display: none;
+  }
+}
